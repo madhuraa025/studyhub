@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyHub - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>📚 StudyHub</h1>
+                <p id="userGreeting">Welcome!</p>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-section="overview">
+                    <span>📊</span> Overview
+                </button>
+                <button class="nav-btn" data-section="calendar">
+                    <span>📅</span> Calendar
+                </button>
+                <button class="nav-btn" data-section="todos">
+                    <span>✓</span> Todo Lists
+                </button>
+                <button class="nav-btn" data-section="deadlines">
+                    <span>⏰</span> Deadlines
+                </button>
+                <button class="nav-btn" data-section="pomodoro">
+                    <span>⏱️</span> Pomodoro Timer
+                </button>
+                <button class="nav-btn" data-section="statistics">
+                    <span>📈</span> Statistics
+                </button>
+                <button class="nav-btn" data-section="notes">
+                    <span>📝</span> Notes
+                </button>
+                <button class="nav-btn" data-section="flashcards">
+                    <span>🎴</span> Flashcards
+                </button>
+                <button class="nav-btn" data-section="achievements">
+                    <span>🏆</span> Achievements
+                </button>
+                <button class="nav-btn" data-section="courses">
+                    <span>📚</span> Courses
+                </button>
+                <button class="nav-btn" data-section="grades">
+                    <span>📊</span> Grades
+                </button>
+                <button class="nav-btn" data-section="goals">
+                    <span>🎯</span> Goals
+                </button>
+                <button class="nav-btn" data-section="resources">
+                    <span>📖</span> Resources
+                </button>
+            </nav>
+            <button class="logout-btn" id="logoutBtn">
+                <span>🚪</span> Logout
+            </button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <button class="toolbar-btn" id="voiceBtn" title="Voice Commands (Ctrl+Shift+V)">
+                    <span>🎤</span> Voice
+                </button>
+                <button class="toolbar-btn" id="exportBtn" title="Export Data">
+                    <span>📥</span> Export
+                </button>
+                <button class="toolbar-btn" id="printBtn" title="Print View (Ctrl+P)">
+                    <span>🖨️</span> Print
+                </button>
+                <button class="toolbar-btn" id="customizeBtn" title="Customize Dashboard">
+                    <span>⚙️</span> Customize
+                </button>
+                <button class="toolbar-btn" id="themeToggle" title="Toggle Dark Mode">
+                    <span>🌙</span>
+                </button>
+                <button class="toolbar-btn" id="categoriesBtn" title="Manage Categories">
+                    <span>🏷️</span> Categories
+                </button>
+                <button class="toolbar-btn" id="accessibilityBtn" title="Accessibility">
+                    <span>♿</span> A11y
+                </button>
+                <button class="toolbar-btn" id="shortcutsBtn" title="Keyboard Shortcuts (?)">
+                    <span>⌨️</span> Shortcuts
+                </button>
+                <button class="toolbar-btn" id="notificationsBtn" title="Enable Notifications">
+                    <span>🔔</span> Enable
+                </button>
+            </div>
+
+            <!-- Overview Section -->
+            <section id="overview" class="content-section active">
+                <div class="section-header">
+                    <h2>Dashboard Overview</h2>
+                    <p id="currentDate"></p>
+                </div>
+                <div class="overview-grid" id="overviewGrid">
+                    <div class="overview-card" data-widget="activeTasks" draggable="true">
+                        <div class="card-icon">📋</div>
+                        <h3>Active Tasks</h3>
+                        <p class="card-number" id="activeTasks">0</p>
+                    </div>
+                    <div class="overview-card" data-widget="completedTasks" draggable="true">
+                        <div class="card-icon">✅</div>
+                        <h3>Completed Today</h3>
+                        <p class="card-number" id="completedTasks">0</p>
+                    </div>
+                    <div class="overview-card" data-widget="studySessions" draggable="true">
+                        <div class="card-icon">⏱️</div>
+                        <h3>Study Sessions</h3>
+                        <p class="card-number" id="studySessions">0</p>
+                    </div>
+                    <div class="overview-card" data-widget="studyStreak" draggable="true">
+                        <div class="card-icon">🔥</div>
+                        <h3>Current Streak</h3>
+                        <p class="card-number" id="studyStreak">0 days</p>
+                    </div>
+                </div>
+                <div class="quick-actions">
+                    <h3>Quick Access</h3>
+                    <div class="quick-buttons">
+                        <button class="quick-btn" onclick="showSection('todos')">
+                            <span>✓</span> Add Task
+                        </button>
+                        <button class="quick-btn" onclick="showSection('pomodoro')">
+                            <span>⏱️</span> Start Session
+                        </button>
+                        <button class="quick-btn" onclick="showSection('calendar')">
+                            <span>📅</span> View Calendar
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Calendar Section -->
+            <section id="calendar" class="content-section">
+                <div class="section-header">
+                    <h2>Calendar</h2>
+                    <div class="calendar-controls">
+                        <button id="prevMonth" class="calendar-nav">❮</button>
+                        <span id="currentMonth"></span>
+                        <button id="nextMonth" class="calendar-nav">❯</button>
+                    </div>
+                </div>
+                <div class="calendar-container">
+                    <div class="calendar-weekdays">
+                        <div>Sun</div>
+                        <div>Mon</div>
+                        <div>Tue</div>
+                        <div>Wed</div>
+                        <div>Thu</div>
+                        <div>Fri</div>
+                        <div>Sat</div>
+                    </div>
+                    <div id="calendarGrid" class="calendar-grid"></div>
+                </div>
+                <div class="calendar-events">
+                    <h3>Events for <span id="selectedDate"></span></h3>
+                    <div id="eventsList"></div>
+                    <div class="add-event-form">
+                        <input type="text" id="eventTitle" placeholder="Event title">
+                        <input type="time" id="eventTime">
+                        <button onclick="addEvent()" class="btn-primary">Add Event</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Todo Lists Section -->
+            <section id="todos" class="content-section">
+                <div class="section-header">
+                    <h2>Todo Lists</h2>
+                </div>
+                <div class="todo-container">
+                    <div class="add-todo-form">
+                        <input type="text" id="todoInput" placeholder="Add a new task...">
+                        <select id="todoSubject">
+                            <option value="Math">Math</option>
+                            <option value="Science">Science</option>
+                            <option value="English">English</option>
+                            <option value="History">History</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <select id="todoPriority">
+                            <option value="low">Low Priority</option>
+                            <option value="medium" selected>Medium Priority</option>
+                            <option value="high">High Priority</option>
+                        </select>
+                        <button onclick="addTodo()" class="btn-primary">Add Task</button>
+                    </div>
+                    <div class="todo-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="active">Active</button>
+                        <button class="filter-btn" data-filter="completed">Completed</button>
+                    </div>
+                    <div id="todoList" class="todo-list"></div>
+                </div>
+            </section>
+
+            <!-- Pomodoro Timer Section -->
+            <section id="pomodoro" class="content-section">
+                <div class="section-header">
+                    <h2>Pomodoro Timer</h2>
+                </div>
+                <div class="pomodoro-container">
+                    <div class="timer-display">
+                        <div class="timer-circle">
+                            <svg class="timer-svg" viewBox="0 0 200 200">
+                                <circle cx="100" cy="100" r="90" class="timer-bg"></circle>
+                                <circle cx="100" cy="100" r="90" class="timer-progress" id="timerProgress"></circle>
+                            </svg>
+                            <div class="timer-text">
+                                <span id="timerDisplay">25:00</span>
+                                <p id="timerMode">Focus Time</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timer-controls">
+                        <button id="startBtn" class="timer-btn primary">Start</button>
+                        <button id="pauseBtn" class="timer-btn" disabled>Pause</button>
+                        <button id="resetBtn" class="timer-btn">Reset</button>
+                    </div>
+                    <div class="timer-settings">
+                        <h3>Settings</h3>
+                        <div class="setting-item">
+                            <label>Focus Time (minutes)</label>
+                            <input type="number" id="focusTime" value="25" min="1" max="60">
+                        </div>
+                        <div class="setting-item">
+                            <label>Short Break (minutes)</label>
+                            <input type="number" id="shortBreak" value="5" min="1" max="30">
+                        </div>
+                        <div class="setting-item">
+                            <label>Long Break (minutes)</label>
+                            <input type="number" id="longBreak" value="15" min="1" max="60">
+                        </div>
+                    </div>
+                    <div class="pomodoro-stats">
+                        <h3>Today's Sessions</h3>
+                        <div class="session-count">
+                            <span class="session-icon">🍅</span>
+                            <span id="sessionCount">0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Deadlines Section -->
+            <section id="deadlines" class="content-section">
+                <div class="section-header">
+                    <h2>Upcoming Deadlines</h2>
+                </div>
+                <div class="deadlines-container">
+                    <div class="add-deadline-form">
+                        <input type="text" id="deadlineTitle" placeholder="Assignment or Exam name">
+                        <input type="date" id="deadlineDate">
+                        <select id="deadlineSubject">
+                            <option value="Math">Math</option>
+                            <option value="Science">Science</option>
+                            <option value="English">English</option>
+                            <option value="History">History</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <button onclick="addDeadline()" class="btn-primary">Add Deadline</button>
+                    </div>
+                    <div id="deadlinesList" class="deadlines-list"></div>
+                </div>
+            </section>
+
+            <!-- Statistics Section -->
+            <section id="statistics" class="content-section">
+                <div class="section-header">
+                    <h2>Study Analytics & Reports</h2>
+                    <div class="stats-period">
+                        <button class="period-btn active" data-period="week">Week</button>
+                        <button class="period-btn" data-period="month">Month</button>
+                        <button class="period-btn" data-period="all">All Time</button>
+                    </div>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="analytics-summary">
+                    <div class="analytics-card">
+                        <div class="analytics-icon">⏱️</div>
+                        <div class="analytics-info">
+                            <h3 id="totalStudyHours">0</h3>
+                            <p>Total Study Hours</p>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <div class="analytics-icon">✅</div>
+                        <div class="analytics-info">
+                            <h3 id="completionRatePercent">0%</h3>
+                            <p>Completion Rate</p>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <div class="analytics-icon">📈</div>
+                        <div class="analytics-info">
+                            <h3 id="productivityTrend">--</h3>
+                            <p>Productivity Trend</p>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <div class="analytics-icon">🎯</div>
+                        <div class="analytics-info">
+                            <h3 id="avgSessionsPerDay">0</h3>
+                            <p>Avg Sessions/Day</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Grid -->
+                <div class="statistics-grid">
+                    <div class="stat-card full-width">
+                        <h3>📊 Performance Trends Over Time</h3>
+                        <canvas id="performanceTrendChart"></canvas>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>📚 Focus Time by Subject</h3>
+                        <canvas id="subjectTimeChart"></canvas>
+                        <div id="subjectBreakdown" class="subject-breakdown"></div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h3>🔥 Productivity Heatmap</h3>
+                        <p class="stat-subtitle">Last 4 weeks activity</p>
+                        <div id="heatmapContainer" class="heatmap-container"></div>
+                        <div class="heatmap-legend">
+                            <span>Less</span>
+                            <div class="legend-colors">
+                                <div class="legend-box level-0"></div>
+                                <div class="legend-box level-1"></div>
+                                <div class="legend-box level-2"></div>
+                                <div class="legend-box level-3"></div>
+                                <div class="legend-box level-4"></div>
+                                <div class="legend-box level-5"></div>
+                            </div>
+                            <span>More</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>📅 Study Sessions Pattern</h3>
+                        <canvas id="sessionsChart"></canvas>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>✓ Task Completion Analysis</h3>
+                        <div class="completion-stats">
+                            <div class="completion-circle">
+                                <svg viewBox="0 0 120 120">
+                                    <circle cx="60" cy="60" r="50" class="completion-bg"></circle>
+                                    <circle cx="60" cy="60" r="50" class="completion-progress" id="completionCircle"></circle>
+                                </svg>
+                                <div class="completion-text">
+                                    <span id="completionRate">0%</span>
+                                </div>
+                            </div>
+                            <div class="completion-details">
+                                <p><strong id="totalCompleted">0</strong> completed</p>
+                                <p><strong id="totalCreated">0</strong> created</p>
+                                <p><strong id="totalActive">0</strong> active</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weekly/Monthly Reports -->
+                <div class="reports-section">
+                    <h3>📋 Detailed Reports</h3>
+                    <div class="report-tabs">
+                        <button class="report-tab active" data-report="weekly">Weekly Report</button>
+                        <button class="report-tab" data-report="monthly">Monthly Report</button>
+                    </div>
+                    <div id="reportContent" class="report-content"></div>
+                </div>
+            </section>
+
+            <!-- Notes Section -->
+            <section id="notes" class="content-section">
+                <div class="section-header">
+                    <h2>Study Notes</h2>
+                    <button onclick="toggleNoteForm()" class="btn-primary">+ New Note</button>
+                </div>
+                <div id="noteForm" class="note-form hidden">
+                    <input type="text" id="noteTitle" placeholder="Note title">
+                    <select id="noteSubject">
+                        <option value="Math">Math</option>
+                        <option value="Science">Science</option>
+                        <option value="English">English</option>
+                        <option value="History">History</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <textarea id="noteContent" placeholder="Write your notes here..." rows="6"></textarea>
+                    <div class="note-form-actions">
+                        <button onclick="saveNote()" class="btn-primary">Save Note</button>
+                        <button onclick="toggleNoteForm()" class="btn-secondary">Cancel</button>
+                    </div>
+                </div>
+                <div id="notesGrid" class="notes-grid"></div>
+            </section>
+
+            <!-- Flashcards Section -->
+            <section id="flashcards" class="content-section">
+                <div class="section-header">
+                    <h2>Flashcards</h2>
+                    <div class="flashcard-header-actions">
+                        <button onclick="toggleFlashcardForm()" class="btn-primary">+ New Deck</button>
+                        <button onclick="startStudyMode()" class="btn-secondary" id="studyModeBtn">📚 Study Mode</button>
+                    </div>
+                </div>
+
+                <!-- Create Deck Form -->
+                <div id="flashcardDeckForm" class="flashcard-form hidden">
+                    <input type="text" id="deckName" placeholder="Deck name (e.g., Spanish Vocabulary)">
+                    <select id="deckSubject">
+                        <option value="Math">Math</option>
+                        <option value="Science">Science</option>
+                        <option value="English">English</option>
+                        <option value="History">History</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <textarea id="deckDescription" placeholder="Description (optional)" rows="2"></textarea>
+                    <div class="flashcard-form-actions">
+                        <button onclick="saveDeck()" class="btn-primary">Create Deck</button>
+                        <button onclick="toggleFlashcardForm()" class="btn-secondary">Cancel</button>
+                    </div>
+                </div>
+
+                <!-- Decks Grid -->
+                <div id="flashcardDecks" class="flashcard-decks"></div>
+
+                <!-- Study Mode -->
+                <div id="studyMode" class="study-mode hidden">
+                    <div class="study-header">
+                        <button onclick="exitStudyMode()" class="btn-secondary">← Exit Study Mode</button>
+                        <div class="study-progress">
+                            <span id="studyProgress">0 / 0</span>
+                        </div>
+                    </div>
+                    <div class="flashcard-container">
+                        <div class="flashcard" id="studyFlashcard" onclick="flipCard()">
+                            <div class="flashcard-inner">
+                                <div class="flashcard-front">
+                                    <div class="card-label">Front</div>
+                                    <div class="card-content" id="cardFront">Click to start</div>
+                                </div>
+                                <div class="flashcard-back">
+                                    <div class="card-label">Back</div>
+                                    <div class="card-content" id="cardBack">Answer</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="study-controls">
+                        <button onclick="markCard('hard')" class="study-btn hard">😰 Hard</button>
+                        <button onclick="markCard('good')" class="study-btn good">😊 Good</button>
+                        <button onclick="markCard('easy')" class="study-btn easy">😎 Easy</button>
+                    </div>
+                    <div class="study-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Remaining:</span>
+                            <span class="stat-value" id="cardsRemaining">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Mastered:</span>
+                            <span class="stat-value" id="cardsMastered">0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Achievements Section -->
+            <section id="achievements" class="content-section">
+                <div class="section-header">
+                    <h2>Your Achievements</h2>
+                    <p>Keep up the great work! 🌟</p>
+                </div>
+                <div class="achievements-summary">
+                    <div class="achievement-stat">
+                        <span class="achievement-icon">🏅</span>
+                        <div>
+                            <h3 id="totalBadges">0</h3>
+                            <p>Badges Earned</p>
+                        </div>
+                    </div>
+                    <div class="achievement-stat">
+                        <span class="achievement-icon">⭐</span>
+                        <div>
+                            <h3 id="totalPoints">0</h3>
+                            <p>Total Points</p>
+                        </div>
+                    </div>
+                    <div class="achievement-stat">
+                        <span class="achievement-icon">📊</span>
+                        <div>
+                            <h3 id="currentLevel">1</h3>
+                            <p>Current Level</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="progress-bar-container">
+                    <h3>Level Progress</h3>
+                    <div class="level-progress">
+                        <div class="level-progress-bar" id="levelProgressBar"></div>
+                    </div>
+                    <p class="level-text"><span id="currentPoints">0</span> / <span id="nextLevelPoints">100</span> XP</p>
+                </div>
+                <div class="badges-container">
+                    <h3>Badges Collection</h3>
+                    <div id="badgesGrid" class="badges-grid"></div>
+                </div>
+            </section>
+
+            <!-- Courses Section -->
+            <section id="courses" class="content-section">
+                <div class="section-header">
+                    <h2>Course Manager</h2>
+                    <button onclick="toggleCourseForm()" class="btn-primary">+ Add Course</button>
+                </div>
+                <div id="courseForm" class="course-form hidden">
+                    <input type="text" id="courseName" placeholder="Course name (e.g., Mathematics 101)">
+                    <input type="text" id="courseCode" placeholder="Course code (e.g., MATH101)">
+                    <input type="text" id="instructor" placeholder="Instructor name">
+                    <input type="number" id="credits" placeholder="Credits" min="1" max="6" value="3">
+                    <input type="color" id="courseColor" value="#6366f1">
+                    <div class="course-form-actions">
+                        <button onclick="saveCourse()" class="btn-primary">Save Course</button>
+                        <button onclick="toggleCourseForm()" class="btn-secondary">Cancel</button>
+                    </div>
+                </div>
+                <div class="courses-grid" id="coursesGrid"></div>
+            </section>
+
+            <!-- Grades Section -->
+            <section id="grades" class="content-section">
+                <div class="section-header">
+                    <h2>Grade Calculator</h2>
+                </div>
+                <div class="gpa-summary">
+                    <div class="gpa-card">
+                        <h3>Current GPA</h3>
+                        <p class="gpa-value" id="currentGPA">0.00</p>
+                    </div>
+                    <div class="gpa-card">
+                        <h3>Total Credits</h3>
+                        <p class="gpa-value" id="totalCredits">0</p>
+                    </div>
+                    <div class="gpa-card">
+                        <h3>Courses</h3>
+                        <p class="gpa-value" id="totalCourses">0</p>
+                    </div>
+                </div>
+                <div class="grades-container">
+                    <h3>Course Grades</h3>
+                    <div id="gradesForm" class="grades-form">
+                        <select id="gradeCourse">
+                            <option value="">Select Course</option>
+                        </select>
+                        <input type="text" id="assignmentName" placeholder="Assignment name">
+                        <input type="number" id="assignmentScore" placeholder="Score" min="0" max="100">
+                        <input type="number" id="assignmentTotal" placeholder="Total points" value="100">
+                        <input type="number" id="assignmentWeight" placeholder="Weight %" value="10">
+                        <button onclick="addGrade()" class="btn-primary">Add Grade</button>
+                    </div>
+                    <div id="gradesTable"></div>
+                </div>
+            </section>
+
+            <!-- Goals Section -->
+            <section id="goals" class="content-section">
+                <div class="section-header">
+                    <h2>Study Goals</h2>
+                    <button onclick="toggleGoalForm()" class="btn-primary">+ New Goal</button>
+                </div>
+                <div id="goalForm" class="goal-form hidden">
+                    <select id="goalType">
+                        <option value="daily">Daily Goal</option>
+                        <option value="weekly">Weekly Goal</option>
+                        <option value="monthly">Monthly Goal</option>
+                    </select>
+                    <input type="number" id="goalHours" placeholder="Target hours" min="0.5" step="0.5">
+                    <input type="text" id="goalDescription" placeholder="Goal description (optional)">
+                    <div class="goal-form-actions">
+                        <button onclick="saveGoal()" class="btn-primary">Create Goal</button>
+                        <button onclick="toggleGoalForm()" class="btn-secondary">Cancel</button>
+                    </div>
+                </div>
+                <div class="goals-grid" id="goalsGrid"></div>
+                <div class="goal-stats">
+                    <h3>Progress Summary</h3>
+                    <canvas id="goalsChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Resources Section -->
+            <section id="resources" class="content-section">
+                <div class="section-header">
+                    <h2>Resource Library</h2>
+                    <button onclick="toggleResourceForm()" class="btn-primary">+ Add Resource</button>
+                </div>
+                <div id="resourceForm" class="resource-form hidden">
+                    <input type="text" id="resourceTitle" placeholder="Resource title">
+                    <input type="url" id="resourceUrl" placeholder="URL (https://...)">
+                    <select id="resourceType">
+                        <option value="article">📄 Article</option>
+                        <option value="video">🎥 Video</option>
+                        <option value="book">📚 Book</option>
+                        <option value="website">🌐 Website</option>
+                        <option value="document">📝 Document</option>
+                        <option value="other">📦 Other</option>
+                    </select>
+                    <select id="resourceSubject">
+                        <option value="Math">Math</option>
+                        <option value="Science">Science</option>
+                        <option value="English">English</option>
+                        <option value="History">History</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <textarea id="resourceNotes" placeholder="Notes or description..." rows="3"></textarea>
+                    <div class="resource-form-actions">
+                        <button onclick="saveResource()" class="btn-primary">Save Resource</button>
+                        <button onclick="toggleResourceForm()" class="btn-secondary">Cancel</button>
+                    </div>
+                </div>
+                <div class="resource-filters">
+                    <button class="resource-filter-btn active" data-type="all">All</button>
+                    <button class="resource-filter-btn" data-type="article">📄 Articles</button>
+                    <button class="resource-filter-btn" data-type="video">🎥 Videos</button>
+                    <button class="resource-filter-btn" data-type="book">📚 Books</button>
+                    <button class="resource-filter-btn" data-type="website">🌐 Websites</button>
+                </div>
+                <div class="resources-grid" id="resourcesGrid"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Export Modal -->
+    <div id="exportModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📥 Export Data</h3>
+                <button class="modal-close" onclick="closeModal('exportModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="export-options">
+                    <button class="export-btn" onclick="exportTodos()">
+                        <span>📋</span>
+                        <div>
+                            <strong>Export Todo Lists</strong>
+                            <p>Download all tasks as CSV</p>
+                        </div>
+                    </button>
+                    <button class="export-btn" onclick="exportCalendar()">
+                        <span>📅</span>
+                        <div>
+                            <strong>Export Calendar</strong>
+                            <p>Download events as CSV</p>
+                        </div>
+                    </button>
+                    <button class="export-btn" onclick="exportDeadlines()">
+                        <span>⏰</span>
+                        <div>
+                            <strong>Export Deadlines</strong>
+                            <p>Download deadlines as CSV</p>
+                        </div>
+                    </button>
+                    <button class="export-btn" onclick="exportAllData()">
+                        <span>💾</span>
+                        <div>
+                            <strong>Export All Data</strong>
+                            <p>Complete backup as JSON</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Keyboard Shortcuts Modal -->
+    <div id="shortcutsModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>⌨️ Keyboard Shortcuts</h3>
+                <button class="modal-close" onclick="closeModal('shortcutsModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="shortcuts-grid">
+                    <div class="shortcut-section">
+                        <h4>Navigation</h4>
+                        <div class="shortcut-item">
+                            <kbd>Alt</kbd> + <kbd>1</kbd>
+                            <span>Overview</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>Alt</kbd> + <kbd>2</kbd>
+                            <span>Calendar</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>Alt</kbd> + <kbd>3</kbd>
+                            <span>Todo Lists</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>Alt</kbd> + <kbd>4</kbd>
+                            <span>Pomodoro Timer</span>
+                        </div>
+                    </div>
+                    <div class="shortcut-section">
+                        <h4>Actions</h4>
+                        <div class="shortcut-item">
+                            <kbd>Ctrl</kbd> + <kbd>N</kbd>
+                            <span>New Task</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd>
+                            <span>New Note</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>Space</kbd>
+                            <span>Start/Pause Timer</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>Escape</kbd>
+                            <span>Close Modal</span>
+                        </div>
+                    </div>
+                    <div class="shortcut-section">
+                        <h4>Features</h4>
+                        <div class="shortcut-item">
+                            <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd>
+                            <span>Voice Commands</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>Ctrl</kbd> + <kbd>P</kbd>
+                            <span>Print View</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>Ctrl</kbd> + <kbd>D</kbd>
+                            <span>Toggle Dark Mode</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>?</kbd>
+                            <span>Show Shortcuts</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Voice Commands Modal -->
+    <div id="voiceModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🎤 Voice Commands</h3>
+                <button class="modal-close" onclick="closeVoiceModal()">&times;</button>
+            </div>
+            <div class="modal-body voice-modal-body">
+                <div class="voice-status" id="voiceStatus">
+                    <div class="voice-icon">🎤</div>
+                    <p>Click the microphone to start</p>
+                </div>
+                <button class="voice-activate-btn" id="voiceActivateBtn" onclick="toggleVoiceRecognition()">
+                    <span class="voice-pulse"></span>
+                    Start Listening
+                </button>
+                <div class="voice-transcript" id="voiceTranscript"></div>
+                <div class="voice-commands-list">
+                    <h4>Available Commands:</h4>
+                    <ul>
+                        <li>"Add task [task name]"</li>
+                        <li>"Create note [note title]"</li>
+                        <li>"Start timer"</li>
+                        <li>"Stop timer"</li>
+                        <li>"Go to calendar"</li>
+                        <li>"Show statistics"</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Floating Widget -->
+    <button id="chatToggle" class="chat-fab" title="Chat with AI">💬</button>
+    <div id="chatWidget" class="chat-widget">
+        <div class="chat-header">
+            <span>AI Assistant</span>
+            <button class="chat-close" onclick="document.getElementById('chatWidget').classList.remove('open')">×</button>
+        </div>
+        <div id="chatMessages" class="chat-messages"></div>
+        <form id="chatForm" class="chat-input">
+            <input id="chatInput" type="text" placeholder="Type a message..." autocomplete="off" />
+            <button class="btn-primary" type="submit">Send</button>
+        </form>
+    </div>
+
+    <!-- Categories Modal -->
+    <div id="categoriesModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🏷️ Manage Categories</h3>
+                <button class="modal-close" onclick="closeModal('categoriesModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="add-category-form">
+                    <input type="text" id="newCategoryInput" placeholder="New category name...">
+                    <input type="color" id="newCategoryColor" value="#6366f1">
+                    <button onclick="addCategory()" class="btn-primary">Add Category</button>
+                </div>
+                <div class="categories-list" id="categoriesList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Accessibility Modal -->
+    <div id="accessibilityModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>♿ Accessibility Options</h3>
+                <button class="modal-close" onclick="closeModal('accessibilityModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="accessibility-section">
+                    <h4>Font Size</h4>
+                    <div class="font-size-controls">
+                        <button class="size-btn" onclick="changeFontSize('small')">A</button>
+                        <button class="size-btn medium" onclick="changeFontSize('medium')">A</button>
+                        <button class="size-btn large" onclick="changeFontSize('large')">A</button>
+                    </div>
+                    <p class="help-text">Current: <span id="currentFontSize">Medium</span></p>
+                </div>
+                <div class="accessibility-section">
+                    <h4>Contrast</h4>
+                    <label class="toggle-label">
+                        <input type="checkbox" id="highContrastToggle" onchange="toggleHighContrast()">
+                        <span>High Contrast Mode</span>
+                    </label>
+                </div>
+                <div class="accessibility-section">
+                    <h4>Animations</h4>
+                    <label class="toggle-label">
+                        <input type="checkbox" id="reduceMotionToggle" onchange="toggleReduceMotion()">
+                        <span>Reduce Motion</span>
+                    </label>
+                </div>
+                <div class="accessibility-section">
+                    <h4>Reading</h4>
+                    <label class="toggle-label">
+                        <input type="checkbox" id="dyslexicFontToggle" onchange="toggleDyslexicFont()">
+                        <span>Dyslexia-Friendly Font</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deck Management Modal -->
+    <div id="deckModal" class="modal hidden">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 id="deckModalTitle">Manage Flashcards</h3>
+                <button class="modal-close" onclick="closeModal('deckModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Add Card Form -->
+                <div class="add-card-form">
+                    <h4>Add New Card</h4>
+                    <textarea id="cardFrontInput" placeholder="Front (Question)" rows="3"></textarea>
+                    <textarea id="cardBackInput" placeholder="Back (Answer)" rows="3"></textarea>
+                    <button onclick="addCardToDeck()" class="btn-primary">Add Card</button>
+                </div>
+                <!-- Cards List -->
+                <div id="deckCardsList" class="deck-cards-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customize Dashboard Modal -->
+    <div id="customizeModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>⚙️ Customize Dashboard</h3>
+                <button class="modal-close" onclick="closeModal('customizeModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="customize-info">
+                    <p>✨ <strong>Drag & Drop Widgets</strong></p>
+                    <p>Drag the overview cards on your dashboard to rearrange them!</p>
+                </div>
+                <div class="customize-section">
+                    <h4>Widget Visibility</h4>
+                    <label class="toggle-label">
+                        <input type="checkbox" id="showActiveTasks" checked onchange="toggleWidget('activeTasks')">
+                        <span>📋 Active Tasks</span>
+                    </label>
+                    <label class="toggle-label">
+                        <input type="checkbox" id="showCompletedTasks" checked onchange="toggleWidget('completedTasks')">
+                        <span>✅ Completed Today</span>
+                    </label>
+                    <label class="toggle-label">
+                        <input type="checkbox" id="showStudySessions" checked onchange="toggleWidget('studySessions')">
+                        <span>⏱️ Study Sessions</span>
+                    </label>
+                    <label class="toggle-label">
+                        <input type="checkbox" id="showStudyStreak" checked onchange="toggleWidget('studyStreak')">
+                        <span>🔥 Study Streak</span>
+                    </label>
+                </div>
+                <div class="customize-actions">
+                    <button onclick="resetDashboard()" class="btn-secondary">Reset to Default</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <script src="dashboard.js"></script>
+    <script>
+        // Simple Chat UI logic
+        (function() {
+            const chatToggle = document.getElementById('chatToggle');
+            const chatWidget = document.getElementById('chatWidget');
+            const chatForm = document.getElementById('chatForm');
+            const chatInput = document.getElementById('chatInput');
+            const chatMessages = document.getElementById('chatMessages');
+            const history = [];
+
+            function appendMessage(role, text) {
+                const item = document.createElement('div');
+                item.className = 'chat-msg ' + role;
+                item.textContent = text;
+                chatMessages.appendChild(item);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            if (chatToggle && chatWidget) {
+                chatToggle.addEventListener('click', () => {
+                    chatWidget.classList.toggle('open');
+                });
+            }
+
+            if (chatForm) {
+                chatForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const text = (chatInput.value || '').trim();
+                    if (!text) return;
+                    appendMessage('user', text);
+                    history.push({ role: 'user', content: text });
+                    chatInput.value = '';
+                    try {
+                        const res = await fetch('http://localhost:8000/api/chat', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ message: text, history })
+                        });
+                        const data = await res.json();
+                        const reply = data.reply || '...';
+                        appendMessage('assistant', reply);
+                        history.push({ role: 'assistant', content: reply });
+                    } catch (err) {
+                        appendMessage('assistant', 'Connection error. Is the server running on port 8000?');
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
